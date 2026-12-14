@@ -2819,8 +2819,8 @@ MonoBehaviour:
   TimeInSeconds: 0
   _timesToReach:
   - 180
-  - 300
-  - 600
+  - 400
+  - 800
   _medalSprites:
   - {fileID: 21300000, guid: 08c561f3fd3374b49b93e1996fcda8ac, type: 3}
   - {fileID: 21300000, guid: 2b791b1b45b617d499d6da9fd0421397, type: 3}

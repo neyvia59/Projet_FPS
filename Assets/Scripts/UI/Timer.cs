@@ -77,10 +77,11 @@ public class Timer : MonoBehaviour
 
         minute = (int)TimeInSeconds / 60;
 
-        TimeInSeconds -= hour * 3600;
+        TimeInSeconds -= minute * 60;
 
         seconds = (int)TimeInSeconds;
         milli = (int)((TimeInSeconds-seconds)*100);
+
 
         if(hour != 0)
         {

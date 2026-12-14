@@ -14,6 +14,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider _gamepadSensiYSlider;
 
     [SerializeField] private Slider _masterVolumeSlider;
+    public float CurrentVolume = 1;
     public float MaxVolume =2;
 
 
@@ -48,6 +49,9 @@ public class SettingsMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            CurrentVolume = _masterVolumeSlider.value;
+        }
     }
 }
