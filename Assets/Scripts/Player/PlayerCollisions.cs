@@ -22,7 +22,7 @@ public class PlayerCollisions : MonoBehaviour
     public float VictoryDuration = 10f; 
     public bool IsInDeathAnim;
     [SerializeField] private float _deathDelay = 0.5f;
-
+    private Coroutine _deathCoroutine;
     private void Awake()
     {
         _currentCheckpoint = transform;
@@ -86,11 +86,15 @@ public class PlayerCollisions : MonoBehaviour
 
     private void Victory()
     {
+        PauseMenu.Instance.DisablePause();
+        Timer.Instance.UpdateText();
         FadeImage.gameObject.SetActive(true);
         FadeImage.DOFade(0, 0.001f);
         FadeImage.DOFade(1, 0.7f);
         VictoryText.gameObject.SetActive(true);
+        VictoryText.DOFade(0, 0);
         VictoryText.DOFade(1, 0.7f).OnComplete(StartDelayMenu);
+      
     }
 
     private void StartDelayMenu()
@@ -200,8 +204,11 @@ public class PlayerCollisions : MonoBehaviour
     }
     private void OnCompleteDeathFade()
     {
-        StopCoroutine(DeathDelay());
-        StartCoroutine(DeathDelay());
+        if(_deathCoroutine == null)
+        {
+            _deathCoroutine = StartCoroutine(DeathDelay());
+        }
+  
     }
     private IEnumerator DeathDelay()
     {
@@ -215,14 +222,14 @@ public class PlayerCollisions : MonoBehaviour
     {
         gameObject.GetComponent<PlayerStats>()._sporeContamination = 0;
         gameObject.GetComponent<PlayerStats>().AddSporeContamination(0);
-        gameObject.GetComponent<PlayerMovement>().enabled = false;
+//        gameObject.GetComponent<PlayerMovement>().enabled = false;
         gameObject.transform.position = _currentCheckpoint.position;
 
         gameObject.GetComponent<WeaponManager>().RefillNoAnim();
         Camera.main.GetComponent<PlayerCam>().enabled = false;
         
         Camera.main.GetComponent<Animator>().enabled = true;
-        print("a");
+        
         Camera.main.GetComponent<Animator>().SetTrigger("Death");
 
         FadeImage.DOFade(0, _deathDelay * 0.8f).SetEase(Ease.InCirc).OnComplete(EnableDelay);
@@ -233,21 +240,23 @@ public class PlayerCollisions : MonoBehaviour
     private void EnableDelay()
     {
         StartCoroutine(EnableAfterDelay());
+        IsInDeathAnim = false;
     }
 
     private IEnumerator EnableAfterDelay()
     {
     
-        yield return new WaitForSeconds(_deathDelay);
+        yield return new WaitForSeconds(_deathDelay*0.2f);
         FadeImage.gameObject.SetActive(false);
-        IsInDeathAnim = false;
-        gameObject.GetComponent<PlayerMovement>().enabled = true;
+
+
+  //      gameObject.GetComponent<PlayerMovement>().enabled = true;
         Camera.main.GetComponent<Animator>().SetTrigger("DeathEnd");
 
         Camera.main.GetComponent<Animator>().enabled = false;
         Camera.main.GetComponent<PlayerCam>().enabled = true;
-
+        
         Camera.main.GetComponent<PlayerCam>().ResetCameraRotation();
-
+        _deathCoroutine = null;
     }
 }

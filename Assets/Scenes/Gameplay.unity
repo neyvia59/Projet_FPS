@@ -57021,6 +57021,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6011794656369961146, guid: f006490752f32f747ae966991371e735, type: 3}
   m_PrefabInstance: {fileID: 1445351722}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &500289700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 500289703}
+  - component: {fileID: 500289702}
+  - component: {fileID: 500289701}
+  m_Layer: 0
+  m_Name: VictoryTriggerAtStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!65 &500289701
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500289700}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &500289702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500289700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f76f956b805443249846050b928a5ba0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!4 &500289703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500289700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.14861971, y: -0.25573707, z: 0.039822515, w: 0.95442384}
+  m_LocalPosition: {x: 3, y: 0, z: 26}
+  m_LocalScale: {x: 7.798362, y: 7.798362, z: 7.798362}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 17.702, y: -30, z: 0}
 --- !u!1001 &501268935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72826,6 +72892,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 120
       objectReference: {fileID: 0}
+    - target: {fileID: 2833474121371701518, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_margin.x
+      value: -303.8781
+      objectReference: {fileID: 0}
+    - target: {fileID: 2833474121371701518, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_margin.z
+      value: -274.39502
+      objectReference: {fileID: 0}
     - target: {fileID: 2897271965430030650, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -72944,6 +73018,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3725190265537207065, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3786402355087562895, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3800202637869199232, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
@@ -73094,14 +73172,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4961899738774208183, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
-      propertyPath: m_text
-      value: "The cave definetly keeps a lot of surprises for my fellow adventurers,
-        I found green mushrooms earlier, they seem to contain a fluorescent material
-        that I had never seen before, throwing it let me light up a quite large zone.
-        However, I didn\u2019t stay in there long, I quickly started feeling dizzy
-        after a few seconds in its light. But where are my ammos ??\n\n 6"
-      objectReference: {fileID: 0}
     - target: {fileID: 5283960046037853278, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: _stats
       value: 
@@ -73194,6 +73264,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6632243813198976185, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6940966137735860072, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: m_SizeDelta.x
       value: 130
@@ -73242,19 +73316,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7767290851943481715, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 413.1298
+      objectReference: {fileID: 0}
+    - target: {fileID: 7767290851943481715, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8.86658
+      objectReference: {fileID: 0}
     - target: {fileID: 7882670507800155546, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 2c0edbcd85036af40b2a459abd78c5b0, type: 3}
-    - target: {fileID: 8061012886742148312, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
-      propertyPath: m_text
-      value: "I SURVIVED ! I fell and thought it was my end but I managed to grab
-        some leaves on the walls, thanks to them I could keep going forward, way
-        more than I thought I could. Even though I survived I\u2019m still terrified
-        with each new hole, I hope this page won\u2019t be the last, if you read
-        this I can\u2019t refuse some company, so join me ahead !       \n                                                  
-        5\r\n"
-      objectReference: {fileID: 0}
     - target: {fileID: 8112603190872551984, guid: 09eecb1bac36a15459a11c3685c935ab, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -238363,6 +238436,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 641327448}
     - target: {fileID: 3892754030193957136, guid: 5646dd8a5ede7eb4da9005b09f77f597, type: 3}
+      propertyPath: _deathDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3892754030193957136, guid: 5646dd8a5ede7eb4da9005b09f77f597, type: 3}
       propertyPath: InteractText
       value: 
       objectReference: {fileID: 1083467943}
@@ -238573,6 +238650,7 @@ SceneRoots:
   - {fileID: 1518413033}
   - {fileID: 410087041}
   - {fileID: 527100121}
+  - {fileID: 500289703}
   - {fileID: 832575519}
   - {fileID: 4541665768630354815}
   - {fileID: 641327444}

@@ -991,6 +991,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        print("gravity");
+
         _verticalVelocity -=
             _gravity *
             Time.deltaTime;

@@ -21,6 +21,7 @@ public class PauseMenu : MonoBehaviour
     public bool IsInPause = false;
 
     [SerializeField] private PlayerCollisions _stats;
+    private bool _canPause;
 
     private void Awake()
     {
@@ -39,10 +40,16 @@ public class PauseMenu : MonoBehaviour
         
     }
 
+
+    public void DisablePause()
+    {
+        _canPause = false;
+    }
+
     // Update is called once per frame
     void Update()
     {
-        
+        if (_canPause == false) return;
         if (Input.GetKeyDown(PauseKey))
         {
             IsInPause = !IsInPause;

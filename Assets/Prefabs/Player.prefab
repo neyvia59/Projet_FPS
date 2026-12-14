@@ -288,7 +288,6 @@ MonoBehaviour:
   _ammoText: {fileID: 0}
   _dropDistance: 2
   _reloadingDuration: 2
-  _wasHoldingTrigger: 0
   _currentThrowDistance: 0
   _maxThrowDistance: 0
   _minThrowDistance: 0
@@ -335,11 +334,11 @@ MonoBehaviour:
   InteractText: {fileID: 0}
   CheckpointsDuration: 0.7
   InteractDuration: 0.2
-  VictoryImage: {fileID: 0}
+  FadeImage: {fileID: 0}
   VictoryText: {fileID: 0}
   VictoryDuration: 10
   IsInDeathAnim: 0
-  _deathDelay: 0.95
+  _deathDelay: 1.4
 --- !u!114 &7127479342174119498
 MonoBehaviour:
   m_ObjectHideFlags: 0
