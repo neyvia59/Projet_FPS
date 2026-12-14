@@ -1990,8 +1990,8 @@ MonoBehaviour:
         randomizeOrientationZ: 0
         scaleTransformMode: 0
         scaleMode: 0
-        scaleUniformMin: 0.23
-        scaleUniformMax: 0.82
+        scaleUniformMin: 0.18
+        scaleUniformMax: 0.31
         scalePerAxisMin: {x: 1, y: 1, z: 1}
         scalePerAxisMax: {x: 1, y: 1, z: 1}
         pinFixedRotation: 0
@@ -2912,7 +2912,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 1
+      selected: 0
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: Shroom
@@ -3565,8 +3565,8 @@ MonoBehaviour:
         randomizeOrientationZ: 23.9
         scaleTransformMode: 0
         scaleMode: 0
-        scaleUniformMin: 0.46
-        scaleUniformMax: 0.91
+        scaleUniformMin: 0.06
+        scaleUniformMax: 0.4
         scalePerAxisMin: {x: 1, y: 1, z: 1}
         scalePerAxisMax: {x: 1, y: 1, z: 1}
         pinFixedRotation: 0
@@ -3857,7 +3857,7 @@ MonoBehaviour:
       - gameObject: {fileID: 0}
       - gameObject: {fileID: 0}
       selectedSlot: 0
-      selected: 0
+      selected: 1
       colorTag: 0
       customPreviewImage: {fileID: 0}
     - name: Prefab_Stalactites 4

@@ -37,9 +37,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FadeConstrast: 3.9999714
+    - _FadeConstrast: 4.0000563
     - _Speed: 0.05
-    - _TextureContrast: 0.2659654
+    - _TextureContrast: 0.1947511
     - _TransitionValue: 0
     m_Colors:
     - _Color: {r: 0.25490198, g: 0.25490198, b: 0.25490198, a: 0.72156864}
