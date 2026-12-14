@@ -419,6 +419,7 @@ public class WeaponManager : MonoBehaviour
 
     public void RefillAmmo()
     {
+        GetComponent<PlayerCollisions>().EnableReload();
         if (_currentAmmo == _maxAmmo) return;
         _armsAnimator.speed = _reloadAnimSpeed;
         _armsAnimator.SetTrigger("Reload");

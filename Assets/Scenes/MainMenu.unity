@@ -44898,6 +44898,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8487623875622877531, guid: 52c0f0e9f497c844eb6e3433cea2232f, type: 3}
   m_PrefabInstance: {fileID: 4161745089925694909}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &955832140 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 364855761587610422, guid: 52c0f0e9f497c844eb6e3433cea2232f, type: 3}
+  m_PrefabInstance: {fileID: 4161745089925694909}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955832138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3e568c6e46871b479d9fcc395c9651b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!4 &958235845 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6011794656369961146, guid: 846e6747dee28774bbae01855233ccbb, type: 3}
@@ -92488,6 +92499,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2027037250}
   - component: {fileID: 2027037249}
+  - component: {fileID: 2027037251}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged
@@ -92506,9 +92518,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ed88022da43eb504a9976b4328c1700a, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -92607,6 +92619,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2027037251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027037248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7571791abd68d174e995f73f8b504917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  settings: {fileID: 955832140}
 --- !u!1001 &2029033442
 PrefabInstance:
   m_ObjectHideFlags: 0

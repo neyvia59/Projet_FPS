@@ -23,6 +23,7 @@ public class PlayerCollisions : MonoBehaviour
     public bool IsInDeathAnim;
     [SerializeField] private float _deathDelay = 0.5f;
     private Coroutine _deathCoroutine;
+    private bool _canReload = false;
     private void Awake()
     {
         _currentCheckpoint = transform;
@@ -47,6 +48,11 @@ public class PlayerCollisions : MonoBehaviour
 
         if (other.GetComponent<Checkpoint>() != null)
         {
+            if(_currentCheckpoint == null)
+            {
+                _currentCheckpoint = other.transform;
+                return;
+            }
             if (_currentCheckpoint == other.transform) return;
             _currentCheckpoint = other.transform;
             CheckpointsText.DOFade(1, CheckpointsDuration).OnComplete(HideText);
@@ -200,32 +206,45 @@ public class PlayerCollisions : MonoBehaviour
         FadeImage.gameObject.SetActive(true);
         FadeImage.DOFade(1, 0.2f).OnComplete(OnCompleteDeathFade);
         IsInDeathAnim = true;
-
+        print("a");
     }
     private void OnCompleteDeathFade()
     {
-        if(_deathCoroutine == null)
-        {
+        print("b");
             _deathCoroutine = StartCoroutine(DeathDelay());
-        }
+        
   
     }
     private IEnumerator DeathDelay()
     {
         yield return new WaitForSeconds(0.3f);
-
+        print("c");
         GetUp();
     }
 
+    public void EnableReload()
+    {
+        _canReload = true;
+    }
 
     private void GetUp()
     {
+        StopAllCoroutines();
+        print("d");
         gameObject.GetComponent<PlayerStats>()._sporeContamination = 0;
         gameObject.GetComponent<PlayerStats>().AddSporeContamination(0);
-//        gameObject.GetComponent<PlayerMovement>().enabled = false;
+        gameObject.GetComponent<PlayerMovement>().enabled = false;
         gameObject.transform.position = _currentCheckpoint.position;
 
-        gameObject.GetComponent<WeaponManager>().RefillNoAnim();
+        print("e");
+
+        _deathCoroutine = null;
+
+        if (_canReload)
+        {
+            gameObject.GetComponent<WeaponManager>().RefillNoAnim();
+        }
+
         Camera.main.GetComponent<PlayerCam>().enabled = false;
         
         Camera.main.GetComponent<Animator>().enabled = true;
@@ -240,6 +259,7 @@ public class PlayerCollisions : MonoBehaviour
     private void EnableDelay()
     {
         StartCoroutine(EnableAfterDelay());
+        gameObject.GetComponent<PlayerMovement>().enabled = true;
         IsInDeathAnim = false;
     }
 
@@ -248,15 +268,12 @@ public class PlayerCollisions : MonoBehaviour
     
         yield return new WaitForSeconds(_deathDelay*0.2f);
         FadeImage.gameObject.SetActive(false);
-
-
-  //      gameObject.GetComponent<PlayerMovement>().enabled = true;
         Camera.main.GetComponent<Animator>().SetTrigger("DeathEnd");
 
         Camera.main.GetComponent<Animator>().enabled = false;
         Camera.main.GetComponent<PlayerCam>().enabled = true;
         
         Camera.main.GetComponent<PlayerCam>().ResetCameraRotation();
-        _deathCoroutine = null;
+
     }
 }

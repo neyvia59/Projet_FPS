@@ -21,7 +21,7 @@ public class PauseMenu : MonoBehaviour
     public bool IsInPause = false;
 
     [SerializeField] private PlayerCollisions _stats;
-    private bool _canPause;
+    private bool _canPause = true;
 
     private void Awake()
     {
