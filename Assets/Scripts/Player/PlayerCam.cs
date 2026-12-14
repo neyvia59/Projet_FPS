@@ -128,4 +128,17 @@ public class PlayerCam : MonoBehaviour
         Orientation.rotation = Quaternion.Euler(0, yrot, zrot);
 
     }
+
+    public void ResetCameraRotation()
+    {
+        Vector3 currentRotation = transform.eulerAngles;
+
+        xrot = currentRotation.x;
+        yrot = currentRotation.y;
+        zrot = currentRotation.z;
+
+        if (xrot > 180f) xrot -= 360f;
+        if (yrot > 180f) yrot -= 360f;
+        if (zrot > 180f) zrot -= 360f;
+    }
 }

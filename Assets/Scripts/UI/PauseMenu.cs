@@ -34,7 +34,7 @@ public class PauseMenu : MonoBehaviour
         FadeImage.gameObject.SetActive(false);
         if (_stats != null)
         {
-            _stats.VictoryImage = FadeImage;
+            _stats.FadeImage = FadeImage;
         }
         
     }

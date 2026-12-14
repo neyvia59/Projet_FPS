@@ -17,7 +17,7 @@ public class PlayerCollisions : MonoBehaviour
     public float CheckpointsDuration = 0.7f;
     public float InteractDuration = 0.2f;
 
-    public Image VictoryImage;
+    public Image FadeImage;
     public TextMeshProUGUI VictoryText;
     public float VictoryDuration = 10f; 
     public bool IsInDeathAnim;
@@ -86,9 +86,9 @@ public class PlayerCollisions : MonoBehaviour
 
     private void Victory()
     {
-        VictoryImage.gameObject.SetActive(true);
-        VictoryImage.DOFade(0, 0.001f);
-        VictoryImage.DOFade(1, 0.7f);
+        FadeImage.gameObject.SetActive(true);
+        FadeImage.DOFade(0, 0.001f);
+        FadeImage.DOFade(1, 0.7f);
         VictoryText.gameObject.SetActive(true);
         VictoryText.DOFade(1, 0.7f).OnComplete(StartDelayMenu);
     }
@@ -193,10 +193,21 @@ public class PlayerCollisions : MonoBehaviour
 
     public void KillPlayer()
     {
-        VictoryImage.gameObject.SetActive(true);
-        VictoryImage.DOFade(1, 0.2f).OnComplete(GetUp);
+        FadeImage.gameObject.SetActive(true);
+        FadeImage.DOFade(1, 0.2f).OnComplete(OnCompleteDeathFade);
         IsInDeathAnim = true;
 
+    }
+    private void OnCompleteDeathFade()
+    {
+        StopCoroutine(DeathDelay());
+        StartCoroutine(DeathDelay());
+    }
+    private IEnumerator DeathDelay()
+    {
+        yield return new WaitForSeconds(0.3f);
+
+        GetUp();
     }
 
 
@@ -211,23 +222,32 @@ public class PlayerCollisions : MonoBehaviour
         Camera.main.GetComponent<PlayerCam>().enabled = false;
         
         Camera.main.GetComponent<Animator>().enabled = true;
+        print("a");
         Camera.main.GetComponent<Animator>().SetTrigger("Death");
-        VictoryImage.DOFade(0, _deathDelay * 0.8f).SetEase(Ease.InCirc);
 
+        FadeImage.DOFade(0, _deathDelay * 0.8f).SetEase(Ease.InCirc).OnComplete(EnableDelay);
+
+        
+    }
+
+    private void EnableDelay()
+    {
         StartCoroutine(EnableAfterDelay());
     }
 
     private IEnumerator EnableAfterDelay()
     {
-        VictoryImage.gameObject.SetActive(false);
+    
         yield return new WaitForSeconds(_deathDelay);
+        FadeImage.gameObject.SetActive(false);
         IsInDeathAnim = false;
         gameObject.GetComponent<PlayerMovement>().enabled = true;
         Camera.main.GetComponent<Animator>().SetTrigger("DeathEnd");
-        
-        Camera.main.GetComponent<PlayerCam>().enabled = true;
+
         Camera.main.GetComponent<Animator>().enabled = false;
-        
+        Camera.main.GetComponent<PlayerCam>().enabled = true;
+
+        Camera.main.GetComponent<PlayerCam>().ResetCameraRotation();
 
     }
 }
